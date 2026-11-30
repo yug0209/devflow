@@ -1,0 +1,50 @@
+# DevFlow uses DevFlow. See docs/configuration.md for every option.
+
+[project]
+name = "devflow"
+
+[tasks.install]
+cmd = 'python -m pip install -e ".[dev]"'
+description = "Install DevFlow in editable mode with dev tools"
+
+[tasks.fmt]
+cmd = ["ruff format .", "ruff check --fix ."]
+description = "Format code and apply safe lint fixes"
+
+[tasks.lint]
+cmd = ["ruff check .", "ruff format --check ."]
+description = "Lint and check formatting"
+
+[tasks.typecheck]
+cmd = "mypy"
+description = "Type-check with mypy (strict)"
+
+[tasks.test]
+cmd = "pytest"
+description = "Run the test suite"
+
+[tasks.cov]
+cmd = "pytest --cov --cov-report=term-missing"
+description = "Run tests with a coverage report"
+
+[tasks.check]
+depends = ["lint", "typecheck", "test"]
+description = "Everything CI runs — run this before opening a PR"
+
+[hooks]
+pre-commit = ["lint"]
+pre-push = ["check"]
+
+[bump]
+files = ["src/devflow/__init__.py"]
+tag_prefix = "v"
+
+[changelog]
+file = "CHANGELOG.md"
+
+[doctor]
+tools = ["git>=2.28", "python>=3.11", "ruff", "mypy"]
+
+[todo]
+# Test fixtures and docs contain example annotations on purpose.
+exclude = ["tests/**", "docs/**", "README.md"]
