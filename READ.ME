@@ -1,0 +1,20 @@
+DevFlow — automate the repetitive parts of your development workflow
+
+Every software project builds up the same chores: remembering the right lint and test commands, writing release notes, updating version numbers in several files, cleaning up merged branches, setting up git hooks, and copying a .gitignore from the last project. DevFlow puts all of that behind one small command-line tool, configured by one human-readable file.
+
+What it does
+
+Task runner: define tasks like lint, test and check once, with dependencies, environment variables and working directories, then run them the same way on any machine.
+Changelog generation: turns commit messages written in the Conventional Commits style into Markdown release notes, with links to GitHub.
+Version bumping: updates the version number in every file that contains it, can pick the right bump automatically from your commits, and can commit and tag the release.
+Git hooks: runs your tasks automatically on commit or push, without overwriting hooks you already have.
+TODO scanner: finds TODO/FIXME notes, respects .gitignore, outputs text, JSON or Markdown, and can fail a CI build.
+Environment doctor: checks that required tools (with minimum versions) and environment variables are present, which makes onboarding new contributors easier.
+Branch cleanup: lists and removes branches that were merged, or whose pull request branch was deleted.
+Project templates: 12 ready-made files, including .gitignores, an MIT license, .editorconfig, GitHub Actions CI and issue/PR templates.
+
+Who it's for: individual developers, small teams and open-source maintainers who want practical automation without paying for proprietary tools or learning a heavy build system.
+
+How it's built: pure Python 3.11+ with zero runtime dependencies. It has 152 automated tests and strict type-checking, and CI runs on Linux, macOS and Windows. It's safe by default: nothing is deleted or overwritten without an explicit flag, and the risky commands have a dry-run mode. DevFlow also runs its own development workflow.
+
+Status: version 0.1.0, released November 2026, MIT-licensed, at https://github.com/yug0209/devflow. Planned next: publishing to PyPI, a GitHub releases command, running tasks in parallel, and plugins for third-party commands.
